@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #1A1410;
+  --accent: #C9A961;
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background-color: rgba(201, 169, 97, 0.28);
+  color: #1A1410;
+}
+
+@keyframes majlis-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.majlis-shimmer {
+  background-color: #EFE9DF;
+  background-image: linear-gradient(
+    90deg,
+    #EFE9DF 0%,
+    #F7F3EC 35%,
+    rgba(201, 169, 97, 0.16) 50%,
+    #F7F3EC 65%,
+    #EFE9DF 100%
+  );
+  background-size: 200% 100%;
+  animation: majlis-shimmer 2.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .majlis-shimmer {
+    animation: none;
+    background-image: none;
+    background-color: #EFE9DF;
+  }
+}
